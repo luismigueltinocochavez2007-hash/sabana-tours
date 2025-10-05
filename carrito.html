@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="css/carrito.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    /* Formulario de compra */
+    #form-compra {
+      display: none;
+      margin-top: 20px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    #factura {
+      display: none;
+      margin-top: 20px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid #008080;
+    }
+  </style>
+</head>
+<!-- 🔹 NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <img src="imagenes/logo.png" alt="Logo Sabana Tours">
+    <div class="logo-texto">
+      <h1>Sabana Tours</h1>
+      <span>Turismo cultural y natural</span>
+    </div>
+  </div>
+
+  <nav class="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre">Acerca</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#destinos">Destinos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <a href="#reserva" class="btn-reserva">Reserva tu viaje →</a>
+</header>
+
+
+<main>
+  <section class="carrito">
+    <h2>Tu carrito</h2>
+    <table class="carrito-table">
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Total</th>
+          <th>Eliminar</th>
+        </tr>
+      </thead>
+      <tbody id="carrito-body"></tbody>
+    </table>
+    <p class="carrito-total">Total: <span id="total"></span></p>
+    <button class="btn-comprar" onclick="mostrarFormulario()">Finalizar Compra</button>
+  </section>
+
+  <!-- 🔹 FORMULARIO DE COMPRA -->
+  <section id="form-compra">
+    <h2>🧾 Completa tus datos</h2>
+    <form onsubmit="generarFactura(event)">
+      <label>Nombre completo:</label>
+      <input type="text" id="nombre" required><br>
+
+      <label>Correo electrónico:</label>
+      <input type="email" id="email" required><br>
+
+      <label>Fecha de la experiencia:</label>
+      <input type="date" id="fecha" required><br>
+
+      <label>Número de personas:</label>
+      <input type="number" id="personas" min="1" value="1" required><br>
+
+      <button type="submit">✅ Confirmar Reserva</button>
+    </form>
+  </section>
+
+  <!-- 🔹 FACTURA -->
+  <section id="factura">
+    <h2>📜 Factura</h2>
+    <div id="factura-detalle"></div>
+  </section>
+</main>
+
+<script src="js/carrito.js"></script>
+<script>
+  function mostrarFormulario() {
+    if (carrito.length === 0) {
+      alert("⚠️ Tu carrito está vacío.");
+      return;
+    }
+    document.getElementById("form-compra").style.display = "block";
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  function generarFactura(event) {
+    event.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const email = document.getElementById("email").value;
+    const fecha = document.getElementById("fecha").value;
+    const personas = document.getElementById("personas").value;
+
+    let detalle = `<p><b>Cliente:</b> ${nombre} <br>
+                   <b>Email:</b> ${email} <br>
+                   <b>Fecha de la experiencia:</b> ${fecha} <br>
+                   <b>Personas:</b> ${personas}</p>`;
+
+    detalle += "<h3>🛍️ Productos comprados:</h3><ul>";
+
+    let total = 0;
+    carrito.forEach(p => {
+      detalle += `<li>${p.nombre} - ${p.cantidad} x $${p.precio.toLocaleString()} = $${(p.precio * p.cantidad).toLocaleString()}</li>`;
+      total += p.precio * p.cantidad;
+    });
+
+    detalle += `</ul><p><b>Total pagado:</b> $${total.toLocaleString()} COP</p>`;
+
+    document.getElementById("factura-detalle").innerHTML = detalle;
+    document.getElementById("factura").style.display = "block";
+
+    // Vaciar carrito después de compra
+    carrito = [];
+    guardarCarrito();
+    mostrarCarrito();
+
+    // Ocultar formulario
+    document.getElementById("form-compra").style.display = "none";
+  }
+</script>
+
+</body>
+</html> 

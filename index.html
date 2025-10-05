@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sabana Tours Sincelejo</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    section {
+      padding: 60px 20px;
+    }
+
+    /* 🔹 NUEVO NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 10%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+    }
+
+    .logo-texto h1 {
+      color: #fff;
+      font-size: 1.3em;
+      margin: 0;
+    }
+
+    .logo-texto span {
+      color: #b5b5b5;
+      font-size: 0.8em;
+    }
+
+    .menu {
+      display: flex;
+      gap: 40px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: #2e8b71; /* Verde Sabana */
+    }
+
+    .btn-reserva {
+      background-color: #b8b28f;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-reserva:hover {
+      background-color: #a39a6d;
+      transform: translateY(-2px);
+    }
+
+    /* 🔹 Ajuste responsive */
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+      }
+
+      .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 10px;
+      }
+
+      .btn-reserva {
+        margin-top: 10px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔹 NUEVO ENCABEZADO -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="imagenes/logo.png" alt="Logo Sabana Tours">
+      <div class="logo-texto">
+        <h1>Sabana Tours</h1>
+        <span>Turismo cultural y natural</span>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre">Sobre Nosotros</a>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#contacto">Contacto</a>
+      <a href="carrito.html">🛒 Carrito</a>
+    </nav>
+
+    <a href="#reserva" class="btn-reserva">Reserva tu viaje →</a>
+  </header>
+
+  <!-- 🔹 SECCIÓN INICIO -->
+  <section class="bienvenida inicio-fondo" id="inicio">
+    <h2>Descubre la magia de Sincelejo y sus alrededores</h2>
+    <p>
+      Vive experiencias únicas en la región Sabana: playas cristalinas, plazas llenas de historia, música de gaitas
+      y gastronomía tradicional. En <b>Sabana Tours</b> conectamos cultura, naturaleza y aventura en un solo lugar.
+    </p>
+    <a class="btn" href="#experiencias">Explorar experiencias</a>
+  </section>
+
+  <!-- 🔹 SECCIÓN EXPERIENCIAS DESTACADAS -->
+<section id="experiencias" class="destacados">
+  <h2>🌟 Experiencias destacadas</h2>
+
+  <div class="grid">
+    <!-- 🔹 Tarjetas visibles -->
+    <div class="card">
+      <img src="imagenes/gastronomia.jpg" alt="Gastronomía">
+      <h3>Sabores de Sucre</h3>
+      <p>Tour gastronómico por el mercado público con degustaciones de platos típicos.</p>
+      <button onclick="agregarAlCarrito('Sabores de Sucre', 120000, 'imagenes/gastronomia.jpg')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+      <img src="imagenes/tradicion.jpg" alt="Gaita">
+      <h3>Gaita y Tradición</h3>
+      <p>Sumérgete en la música tradicional con un taller y concierto de gaita.</p>
+      <button onclick="agregarAlCarrito('Gaita y Tradición', 90000, 'imagenes/tradicion.jpg')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+      <img src="imagenes/playa.jpg" alt="Coveñas">
+      <h3>Sol y Mar en Coveñas</h3>
+      <p>Un plan de playa con hospedaje incluido en Coveñas y Tolú.</p>
+      <button onclick="agregarAlCarrito('Sol y Mar en Coveñas', 350000, 'imagenes/playa.jpg')">🛒 Agregar al carrito</button>
+    </div>
+
+    <!-- 🔹 Tarjetas ocultas -->
+    <div class="card oculta">
+      <img src="imagenes/mote.png" alt="Tour Gastronómico">
+      <h3>Tour Gastronómico por el Centro</h3>
+      <p>Degusta los sabores auténticos de Sucre, desde el mote de queso hasta los dulces tradicionales.</p>
+      <button onclick="agregarAlCarrito('Tour Gastronómico por el Centro', 120000, 'imagenes/mote.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/1.png" alt="Islas de San Bernardo">
+      <h3>Pasadía en las Islas de San Bernardo</h3>
+      <p>Explora las aguas cristalinas y playas del Golfo de Morrosquillo. Incluye snorkel y almuerzo típico.</p>
+      <button onclick="agregarAlCarrito('Pasadía en las Islas de San Bernardo', 250000, 'imagenes/1.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/2.png" alt="Ruta Artesanal">
+      <h3>Ruta Artesanal en San Jacinto</h3>
+      <p>Conoce a los maestros artesanos y descubre la creación de hamacas y gaitas.</p>
+      <button onclick="agregarAlCarrito('Ruta Artesanal en San Jacinto', 180000, 'imagenes/2.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/3.png" alt="Ciénaga La Caimanera">
+      <h3>Aventura en la Ciénaga La Caimanera</h3>
+      <p>Navega en canoa entre manglares y disfruta de la tranquilidad de este ecosistema único.</p>
+      <button onclick="agregarAlCarrito('Aventura en la Ciénaga La Caimanera', 90000, 'imagenes/3.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/4.png" alt="Fandango">
+      <h3>Noche de Fandango y Porro</h3>
+      <p>Vive la música sabanera con banda en vivo, clase de baile y fiesta tradicional.</p>
+      <button onclick="agregarAlCarrito('Noche de Fandango y Porro', 110000, 'imagenes/4.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/5.png" alt="Montes de María">
+      <h3>Senderismo en los Montes de María</h3>
+      <p>Descubre paisajes naturales y visita una finca cafetera local en esta aventura ecológica.</p>
+      <button onclick="agregarAlCarrito('Senderismo en los Montes de María', 220000, 'imagenes/5.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/6.png" alt="Finca Ganadera">
+      <h3>Un Día en la Finca Ganadera</h3>
+      <p>Experimenta la vida del campo: monta a caballo y disfruta de un almuerzo criollo.</p>
+      <button onclick="agregarAlCarrito('Un Día en la Finca Ganadera', 110000, 'imagenes/6.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/7.png" alt="Cocina Sucreña">
+      <h3>Clase de Cocina Sucreña</h3>
+      <p>Aprende a preparar platos típicos de la región con un chef local.</p>
+      <button onclick="agregarAlCarrito('Clase de Cocina Sucreña', 110000, 'imagenes/7.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/8.png" alt="Reserva Sanguaré">
+      <h3>Avistamiento de Aves en Reserva Sanguaré</h3>
+      <p>Observa aves exóticas en su hábitat natural con un guía experto.</p>
+      <button onclick="agregarAlCarrito('Avistamiento de Aves en Reserva Sanguaré', 150000, 'imagenes/8.png')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/9.jpg" alt="Sincelejo Histórico">
+      <h3>Recorrido Histórico por Sincelejo</h3>
+      <p>Camina por los lugares emblemáticos de la 'Flor de la Sabana'.</p>
+      <button onclick="agregarAlCarrito('Recorrido Histórico por Sincelejo', 60000, 'imagenes/9.jpg')">🛒 Agregar al carrito</button>
+    </div>
+
+    <div class="card oculta">
+      <img src="imagenes/11.jpg" alt="Paseo en Velero">
+      <h3>Paseo en Velero por el Golfo</h3>
+      <p>Disfruta de una tarde mágica navegando por el Golfo de Morrosquillo.</p>
+      <button onclick="agregarAlCarrito('Paseo en Velero por el Golfo', 300000, 'imagenes/11.jpg')">🛒 Agregar al carrito</button>
+    </div>
+  </div>
+
+  <!-- 🔹 Botón Ver más -->
+  <div class="boton-ver-mas">
+    <button id="verMasBtn">Ver más</button>
+  </div>
+</section>
+
+  <!-- Botón -->
+  <div class="boton-ver-mas">
+    <button id="verMasBtn">Ver más</button>
+  </div>
+</section>
+
+
+  <!-- 🔹 SECCIÓN SOBRE NOSOTROS -->
+  <section id="sobre" class="sobre-section">
+    <div class="sobre-texto">
+      <h2>🌴 Sobre Nosotros 🌴</h2>
+      <div class="linea"></div>
+
+      <h3>Nuestra historia</h3>
+      <p>
+        <b>Sabana Tours</b> nació en 2015 en Sincelejo con la misión de promover la riqueza cultural y natural de Sucre.
+        Hemos diseñado experiencias auténticas que conectan a los viajeros con la tradición local, desde festivales de música
+        hasta recorridos gastronómicos y planes de playa.
+      </p>
+
+      <h3>✨ Nuestros valores</h3>
+      <ul>
+        <li onclick="toggleExplicacion(this)">
+          🌱 Turismo sostenible y responsable
+          <div class="explicacion">Promovemos un turismo que respete el medio ambiente y fomente la conservación de nuestros recursos naturales.</div>
+        </li>
+        <li onclick="toggleExplicacion(this)">
+          🤝 Compromiso con la comunidad local
+          <div class="explicacion">Trabajamos con artesanos, cocineros y músicos locales para garantizar que cada experiencia beneficie a la comunidad.</div>
+        </li>
+        <li onclick="toggleExplicacion(this)">
+          🎶 Promoción de la cultura sabanera
+          <div class="explicacion">Resaltamos nuestras tradiciones, como la música de gaita y la gastronomía típica, en cada recorrido.</div>
+        </li>
+        <li onclick="toggleExplicacion(this)">
+          🌍 Experiencias personalizadas para cada viajero
+          <div class="explicacion">Adaptamos cada experiencia para que vivas la región de manera única y especial, según tus intereses.</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sobre-imagenes">
+      <div class="rombo"><img src="imagenes/playa1.jpeg" alt="Playa"></div>
+      <div class="rombo"><img src="imagenes/images.jpg" alt="Cultura"></div>
+      <div class="rombo"><img src="imagenes/butifarra.jpg" alt="Turismo"></div>
+    </div>
+  </section>
+
+  <script>
+    function toggleExplicacion(element) {
+      const explicacion = element.querySelector('.explicacion');
+      explicacion.classList.toggle('mostrar');
+    }
+  </script>
+
+  <!-- 🔹 SECCIÓN DE RESERVA -->
+  <section id="reserva">
+    <h2>🧳 Reserva tu experiencia</h2>
+    <p>Elige tu experiencia favorita y vive lo mejor de la Sabana.</p>
+
+    <form class="form-reserva" onsubmit="enviarReserva(event)">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" required placeholder="Escribe tu nombre">
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" required placeholder="ejemplo@correo.com">
+
+      <label for="experiencia">Selecciona tu experiencia:</label>
+      <select id="experiencia" required>
+        <option value="">-- Selecciona una opción --</option>
+        <option value="Sabores de Sucre">Sabores de Sucre</option>
+        <option value="Gaita y Tradición">Gaita y Tradición</option>
+        <option value="Sol y Mar en Coveñas">Sol y Mar en Coveñas</option>
+      </select>
+
+      <label for="fecha">Fecha de la experiencia:</label>
+      <input type="date" id="fecha" required>
+
+      <label for="personas">Número de personas:</label>
+      <input type="number" id="personas" min="1" value="1" required>
+
+      <button type="submit">📅 Reservar Ahora</button>
+    </form>
+  </section>
+
+  <section id="contacto">
+  <h2>Contáctanos</h2>
+  <p>Estamos aquí para ayudarte a planear la mejor experiencia en Sincelejo y la región Sabana.</p>
+
+  <div class="contacto-container">
+    <div class="info-contacto">
+      <h3>Sabana Tours Sincelejo</h3>
+      <p>Estamos aquí para ayudarte a planear la experiencia perfecta en Sincelejo y la región Sabana.</p>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> Sincelejo, Sucre - Colombia</li>
+        <li><i class="fas fa-phone"></i> +57 300 123 4567</li>
+        <li><i class="fas fa-envelope"></i> contacto@sabanatours.com</li>
+      </ul>
+    </div>
+
+    <div class="formulario">
+      <form>
+        <input type="text" name="nombre" placeholder="Nombre completo *" required>
+        <input type="email" name="email" placeholder="Correo electrónico *" required>
+        <input type="tel" name="telefono" placeholder="Teléfono (opcional)">
+        <select name="motivo" required>
+          <option value="">Selecciona el motivo del mensaje *</option>
+          <option value="reservas">Reservas</option>
+          <option value="tours">Información de tours</option>
+          <option value="pagos">Pagos</option>
+          <option value="otro">Otro</option>
+        </select>
+        <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        <label><input type="checkbox" required> Acepto la política de privacidad *</label>
+        <button type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- 🔹 PIE DE PÁGINA -->
+  <footer>
+    🌊 Sabana Tours Sincelejo © 2025
+  </footer>
+
+  <script src="js/carrito.js"></script>
+  <script src="js/vermas.js"></script>
+
+</body>
+</html> 

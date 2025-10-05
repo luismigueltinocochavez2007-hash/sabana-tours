@@ -1,0 +1,3602 @@
+Conversación con Gemini
+
+body {
+
+    margin: 0;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: #0D1B2A; /* Fondo oscuro */
+
+    color: #E0E1DD; /* Texto claro */
+
+    line-height: 1.6;
+
+}
+
+
+h1, h2, h3 {
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    color: #E9C46A; /* Dorado suave */
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: #6096BA; /* Azul claro */
+
+}
+
+
+a:hover {
+
+    color: #E9C46A; /* Dorado */
+
+}
+
+
+header {
+
+    background: linear-gradient(90deg, #1B3A4B, #274C77);
+
+    color: #fff;
+
+    text-align: center;
+
+    padding: 20px 10px;
+
+    border-bottom: 5px solid #E9C46A;
+
+}
+
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 2.2rem;
+
+}
+
+
+nav ul {
+
+    list-style: none;
+
+    margin: 15px 0 0;
+
+    padding: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+
+nav ul li a {
+
+    font-weight: bold;
+
+    padding: 8px 15px;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+
+}
+
+
+nav ul li a:hover,
+
+nav ul li a.activo {
+
+    background: #6096BA;
+
+    color: #fff;
+
+}
+
+
+.bienvenida {
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    background: url("imagenes/fondo.png") no-repeat center center/cover;
+
+    color: #E0E1DD;
+
+    border-bottom: 5px solid #274C77;
+
+}
+
+
+.bienvenida h2 {
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+
+}
+
+
+.bienvenida p {
+
+    max-width: 700px;
+
+    margin: 0 auto 20px;
+
+    font-size: 1.1rem;
+
+}
+
+
+.redes {
+
+    list-style: none;
+
+    display: flex;
+
+    gap: 15px;
+
+    padding: 0;
+
+}
+
+
+.redes li a {
+
+    font-size: 30px;
+
+    color: #E0E1DD;
+
+    transition: 0.3s;
+
+}
+
+
+.redes li a:hover {
+
+    color: #E9C46A;
+
+}
+
+
+.btn {
+
+    background: #274C77;
+
+    color: #fff;
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+}
+
+
+.btn:hover {
+
+    background: #6096BA;
+
+}
+
+
+.destacados {
+
+    padding: 50px 20px;
+
+    background: #1B263B;
+
+    text-align: center;
+
+    color: #E0E1DD;
+
+}
+
+
+.destacados h2 {
+
+    margin-bottom: 30px;
+
+}
+
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+
+}
+
+
+.card {
+
+    background: #1E2A38;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 10px rgba(255,255,255,0.05);
+
+    transition: 0.3s;
+
+}
+
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+.card img {
+
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: cover;
+
+}
+
+
+.card h3 {
+
+    margin: 15px 0 5px;
+
+    color: #E9C46A;
+
+}
+
+
+.card p {
+
+    padding: 0 15px 20px;
+
+    font-size: 0.95rem;
+
+}
+
+
+main {
+
+    padding: 20px;
+
+}
+
+
+section {
+
+    margin-bottom: 50px;
+
+}
+
+
+.valores ul {
+
+    list-style: none;
+
+    padding: 0;
+
+}
+
+
+.valores ul li {
+
+    background: #1B3A4B;
+
+    margin: 10px 0;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    color: #E0E1DD;
+
+}
+
+
+form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-width: 400px;
+
+    margin: 20px auto;
+
+}
+
+
+input, textarea {
+
+    padding: 12px;
+
+    border: 2px solid #274C77;
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+
+    background: #1E2A38;
+
+    color: #E0E1DD;
+
+}
+
+
+button {
+
+    background: #274C77;
+
+    color: #fff;
+
+    border: none;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+button:hover {
+
+    background: #6096BA;
+
+}
+
+
+.carrito {
+
+    max-width: 900px;
+
+    margin: 50px auto;
+
+    background: #1B263B;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+
+}
+
+
+.carrito h2 {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.carrito-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+.carrito-table th, .carrito-table td {
+
+    padding: 15px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #274C77;
+
+}
+
+
+.carrito-table th {
+
+    background: #1B3A4B;
+
+    color: #E9C46A;
+
+}
+
+
+.item-carrito {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 10px 0;
+
+    padding: 10px;
+
+    border-bottom: 1px solid #274C77;
+
+}
+
+
+.item-carrito img {
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 10px;
+
+    object-fit: cover;
+
+}
+
+
+.item-carrito button {
+
+    margin-left: auto;
+
+    background: #E76F51;
+
+    color: white;
+
+    border: none;
+
+    padding: 5px 10px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+}
+
+
+.item-carrito button:hover {
+
+    background: #B94C3A;
+
+}
+
+
+.carrito-table td img {
+
+    width: 70px;
+
+    border-radius: 10px;
+
+}
+
+
+.carrito-total {
+
+    text-align: right;
+
+    font-size: 1.3rem;
+
+    font-weight: bold;
+
+    margin-top: 20px;
+
+}
+
+
+.btn-comprar {
+
+    display: block;
+
+    margin: 20px 0 0 auto;
+
+    background: #274C77;
+
+    padding: 12px 25px;
+
+    border-radius: 10px;
+
+    font-size: 1.1rem;
+
+}
+
+
+.btn-comprar:hover {
+
+    background: #6096BA;
+
+}
+
+
+footer {
+
+    text-align: center;
+
+    background: #1B3A4B;
+
+    color: #E0E1DD;
+
+    padding: 20px;
+
+    margin-top: 50px;
+
+}
+
+/* 🔹 NAVBAR GENERAL */
+
+.navbar {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 15px 10%;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  backdrop-filter: blur(8px);
+
+  z-index: 1000;
+
+}
+
+
+/* 🔹 LOGO Y TEXTO */
+
+.logo {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+}
+
+
+.logo img {
+
+  width: 45px;
+
+  height: 45px;
+
+  border-radius: 50%;
+
+}
+
+
+.logo-texto h1 {
+
+  color: #fff;
+
+  font-size: 1.3em;
+
+  margin: 0;
+
+}
+
+
+.logo-texto span {
+
+  color: #b5b5b5;
+
+  font-size: 0.8em;
+
+}
+
+
+/* 🔹 MENÚ DE NAVEGACIÓN */
+
+.menu {
+
+  display: flex;
+
+  gap: 40px;
+
+}
+
+
+.menu a {
+
+  text-decoration: none;
+
+  color: #fff;
+
+  font-weight: 500;
+
+  transition: color 0.3s;
+
+}
+
+
+.menu a:hover {
+
+  color: #2e8b71; /* Verde Sabana */
+
+}
+
+
+/* 🔹 BOTÓN DE RESERVA */
+
+.btn-reserva {
+
+  background-color: #b8b28f;
+
+  color: #fff;
+
+  text-decoration: none;
+
+  padding: 12px 25px;
+
+  border-radius: 50px;
+
+  font-weight: bold;
+
+  transition: all 0.3s ease;
+
+}
+
+
+.btn-reserva:hover {
+
+  background-color: #a39a6d;
+
+  transform: translateY(-2px);
+
+}
+
+
+/* 🔹 RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .navbar {
+
+    flex-direction: column;
+
+    padding: 15px 5%;
+
+  }
+
+
+  .menu {
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 10px;
+
+  }
+
+
+  .btn-reserva {
+
+    margin-top: 10px;
+
+  }
+
+}
+
+
+
+/* 🔹 Imagen de fondo animada */
+
+.inicio-fondo {
+
+  background-image: url("imagenes/imgfondo.jpg");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-attachment: fixed;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 100px 20px;
+
+  position: relative;
+
+  z-index: 1;
+
+  animation: zoomInicio 10s ease-in-out infinite alternate;
+
+}
+
+
+.inicio-fondo::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  z-index: -1;
+
+}
+
+
+@keyframes zoomInicio {
+
+  0% {
+
+    background-size: 100%;
+
+  }
+
+  100% {
+
+    background-size: 110%;
+
+  }
+
+}
+
+
+/* 🔹 SECCIÓN SOBRE NOSOTROS */
+
+.sobre-section {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 80px 10%;
+
+  background-color: #1E2A38;
+
+  color: #E0E1DD;
+
+  flex-wrap: wrap;
+
+}
+
+
+.sobre-texto {
+
+  flex: 1;
+
+  padding-right: 40px;
+
+  min-width: 300px;
+
+}
+
+
+.sobre-texto h2 {
+
+  font-size: 2.5em;
+
+  margin-bottom: 10px;
+
+  color: #E9C46A;
+
+}
+
+
+.linea {
+
+  width: 60px;
+
+  height: 4px;
+
+  background-color: #6096BA;
+
+  margin-bottom: 20px;
+
+}
+
+
+.sobre-texto h3 {
+
+  margin-top: 20px;
+
+  color: #E0E1DD;
+
+}
+
+
+.sobre-texto p {
+
+  color: #E0E1DD;
+
+  line-height: 1.7;
+
+  margin-top: 10px;
+
+}
+
+
+/* 🔹 Lista de valores */
+
+.sobre-texto ul {
+
+  list-style: none;
+
+  padding: 0;
+
+  margin-top: 20px;
+
+}
+
+
+.sobre-texto li {
+
+  margin-bottom: 15px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  color: #6096BA;
+
+  position: relative;
+
+}
+
+
+.sobre-texto li:hover {
+
+  color: #E9C46A;
+
+}
+
+
+.explicacion {
+
+  display: none;
+
+  font-weight: normal;
+
+  color: #E0E1DD;
+
+  margin-top: 5px;
+
+  padding-left: 20px;
+
+}
+
+
+.explicacion.mostrar {
+
+  display: block;
+
+}
+
+
+/* 🔹 Imágenes en forma de rombo */
+
+.sobre-imagenes {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  min-width: 300px;
+
+}
+
+
+.rombo {
+
+  width: 180px;
+
+  height: 180px;
+
+  transform: rotate(45deg);
+
+  overflow: hidden;
+
+  position: relative;
+
+}
+
+
+.rombo img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transform: rotate(-45deg) scale(1.4);
+
+  transition: transform 0.4s ease;
+
+}
+
+
+.rombo img:hover {
+
+  transform: rotate(-45deg) scale(1.6);
+
+}
+
+
+/* 🔹 Diseño responsive */
+
+@media (max-width: 900px) {
+
+  .sobre-section {
+
+    flex-direction: column;
+
+    text-align: center;
+
+  }
+
+
+  .sobre-texto {
+
+    padding-right: 0;
+
+    margin-bottom: 40px;
+
+  }
+
+
+  .sobre-imagenes {
+
+    gap: 15px;
+
+  }
+
+}
+
+
+
+quiero que me dividas ese css por partes como inicio nosotros carrito etc
+
+¡Claro! Analicé el CSS que proporcionaste y lo dividí en secciones lógicas, identificando qué estilos afectan a la estructura general, la navegación, la página de inicio, las secciones de contenido (como destacados y valores), el formulario de contacto, y el carrito de compras, así como un estilo adicional para un navbar que parece de otra sección o plantilla.
+
+Aquí tienes el CSS organizado por partes:
+
+1. Base y Tipografía (General Styles)
+
+Esta sección incluye los estilos fundamentales del body y la tipografía general.
+CSS
+
+/* Base y Tipografía */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0D1B2A; /* Fondo oscuro */
+    color: #E0E1DD; /* Texto claro */
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Trebuchet MS", sans-serif;
+    color: #E9C46A; /* Dorado suave */
+}
+
+a {
+    text-decoration: none;
+    color: #6096BA; /* Azul claro */
+}
+
+a:hover {
+    color: #E9C46A; /* Dorado */
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+footer {
+    text-align: center;
+    background: #1B3A4B;
+    color: #E0E1DD;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+2. Encabezado y Navegación (Header & Nav)
+
+Estilos para la sección header principal y el menú de navegación (nav).
+CSS
+
+/* Encabezado y Navegación */
+header {
+    background: linear-gradient(90deg, #1B3A4B, #274C77);
+    color: #fff;
+    text-align: center;
+    padding: 20px 10px;
+    border-bottom: 5px solid #E9C46A;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+nav ul {
+    list-style: none;
+    margin: 15px 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+nav ul li a {
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.activo {
+    background: #6096BA;
+    color: #fff;
+}
+
+3. Sección de Bienvenida/Inicio (.bienvenida, .redes, .btn)
+
+Estilos para la sección principal de bienvenida o hero section, los botones, y los iconos de redes sociales.
+CSS
+
+/* Sección de Bienvenida/Inicio */
+.bienvenida {
+    text-align: center;
+    padding: 60px 20px;
+    background: url("imagenes/fondo.png") no-repeat center center/cover;
+    color: #E0E1DD;
+    border-bottom: 5px solid #274C77;
+}
+
+.bienvenida h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.bienvenida p {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    font-size: 1.1rem;
+}
+
+.redes {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    padding: 0;
+}
+
+.redes li a {
+    font-size: 30px;
+    color: #E0E1DD;
+    transition: 0.3s;
+}
+
+.redes li a:hover {
+    color: #E9C46A; 
+}
+
+.btn {
+    background: #274C77;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #6096BA;
+}
+
+4. Sección de Destacados (.destacados, .grid, .card)
+
+Estilos para mostrar productos o contenido destacado en un grid.
+CSS
+
+/* Sección de Destacados */
+.destacados {
+    padding: 50px 20px;
+    background: #1B263B;
+    text-align: center;
+    color: #E0E1DD;
+}
+
+.destacados h2 {
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1E2A38;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+    color: #E9C46A;
+}
+
+.card p {
+    padding: 0 15px 20px;
+    font-size: 0.95rem;
+}
+
+5. Otras Secciones de Contenido (.valores)
+
+Estilos para una lista de valores o características.
+CSS
+
+/* Otras Secciones de Contenido (Valores) */
+.valores ul {
+    list-style: none;
+    padding: 0;
+}
+
+.valores ul li {
+    background: #1B3A4B;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #E0E1DD;
+}
+
+6. Formulario de Contacto (Form)
+
+Estilos para la estructura y elementos de un formulario (input, textarea, button).
+CSS
+
+/* Formulario de Contacto */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+input, textarea {
+    padding: 12px;
+    border: 2px solid #274C77;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #1E2A38;
+    color: #E0E1DD;
+}
+
+button {
+    background: #274C77;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #6096BA;
+}
+
+7. Carrito de Compras (.carrito)
+
+Estilos específicos para la página o componente del carrito de compras.
+CSS
+
+/* Carrito de Compras */
+.carrito {
+    max-width: 900px;
+    margin: 50px auto;
+    background: #1B263B;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+}
+
+.carrito h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.carrito-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.carrito-table th, .carrito-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #274C77;
+}
+
+.carrito-table th {
+    background: #1B3A4B;
+    color: #E9C46A;
+}
+
+.item-carrito {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0;
+    padding: 10px;
+    border-bottom: 1px solid #274C77;
+}
+
+.item-carrito img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.item-carrito button {
+    margin-left: auto;
+    background: #E76F51;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.item-carrito button:hover {
+    background: #B94C3A;
+}
+
+.carrito-table td img {
+    width: 70px;
+    border-radius: 10px;
+}
+
+.carrito-total {
+    text-align: right;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.btn-comprar {
+    display: block;
+    margin: 20px 0 0 auto;
+    background: #274C77;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.btn-comprar:hover {
+    background: #6096BA;
+}
+
+8. Estilos de Navegación Adicional/Fija (.navbar)
+
+Estos estilos definen un navbar con un diseño diferente, fijo y transparente, que parece ser para una plantilla o sección distinta a la del header inicial.
+CSS
+
+/* Estilos de Navegación Adicional/Fija */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 10%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.logo-texto h1 {
+    color: #fff;
+    font-size: 1.3em;
+    margin: 0;
+}
+
+.logo-texto span {
+    color: #b5b5b5;
+    font-size: 0.8em;
+}
+
+.menu {
+    display: flex;
+    gap: 40px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #2e8b71; /* Verde Sabana */
+}
+
+.btn-reserva {
+    background-color: #b8b28f;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-reserva:hover {
+    background-color: #a39a6d;
+    transform: translateY(-2px);
+}
+
+9. Estilos de la Sección Sobre Nosotros (.sobre-section)
+
+Estilos para la sección "Sobre Nosotros", incluyendo un diseño de texto e imágenes en forma de rombo.
+CSS
+
+/* Estilos de la Sección Sobre Nosotros */
+.inicio-fondo {
+    background-image: url("imagenes/imgfondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    z-index: 1;
+    animation: zoomInicio 10s ease-in-out infinite alternate;
+}
+
+.inicio-fondo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+}
+
+@keyframes zoomInicio {
+    0% {
+        background-size: 100%;
+    }
+    100% {
+        background-size: 110%;
+    }
+}
+
+.sobre-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    background-color: #1E2A38;
+    color: #E0E1DD;
+    flex-wrap: wrap;
+}
+
+.sobre-texto {
+    flex: 1;
+    padding-right: 40px;
+    min-width: 300px;
+}
+
+.sobre-texto h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #E9C46A;
+}
+
+.linea {
+    width: 60px;
+    height: 4px;
+    background-color: #6096BA;
+    margin-bottom: 20px;
+}
+
+.sobre-texto h3 {
+    margin-top: 20px;
+    color: #E0E1DD;
+}
+
+.sobre-texto p {
+    color: #E0E1DD;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.sobre-texto ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.sobre-texto li {
+    margin-bottom: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #6096BA;
+    position: relative;
+}
+
+.sobre-texto li:hover {
+    color: #E9C46A;
+}
+
+.explicacion {
+    display: none;
+    font-weight: normal;
+    color: #E0E1DD;
+    margin-top: 5px;
+    padding-left: 20px;
+}
+
+.explicacion.mostrar {
+    display: block;
+}
+
+.sobre-imagenes {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    min-width: 300px;
+}
+
+.rombo {
+    width: 180px;
+    height: 180px;
+    transform: rotate(45deg);
+    overflow: hidden;
+    position: relative;
+}
+
+.rombo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-45deg) scale(1.4);
+    transition: transform 0.4s ease;
+}
+
+.rombo img:hover {
+    transform: rotate(-45deg) scale(1.6);
+}
+
+10. Diseño Responsive (Media Queries)
+
+Reglas que se aplican a diferentes tamaños de pantalla, principalmente para la navegación adicional y la sección "Sobre Nosotros".
+CSS
+
+/* Diseño Responsive (Media Queries) */
+@media (max-width: 900px) {
+    /* Responsive para la navegación adicional/fija */
+    .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    .btn-reserva {
+        margin-top: 10px;
+    }
+
+    /* Responsive para la sección Sobre Nosotros */
+    .sobre-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sobre-texto {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+
+    .sobre-imagenes {
+        gap: 15px;
+    }
+}
+
+body {
+
+    margin: 0;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: #0D1B2A; /* Fondo oscuro */
+
+    color: #E0E1DD; /* Texto claro */
+
+    line-height: 1.6;
+
+}
+
+
+h1, h2, h3 {
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    color: #E9C46A; /* Dorado suave */
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: #6096BA; /* Azul claro */
+
+}
+
+
+a:hover {
+
+    color: #E9C46A; /* Dorado */
+
+}
+
+
+header {
+
+    background: linear-gradient(90deg, #1B3A4B, #274C77);
+
+    color: #fff;
+
+    text-align: center;
+
+    padding: 20px 10px;
+
+    border-bottom: 5px solid #E9C46A;
+
+}
+
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 2.2rem;
+
+}
+
+
+nav ul {
+
+    list-style: none;
+
+    margin: 15px 0 0;
+
+    padding: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+
+nav ul li a {
+
+    font-weight: bold;
+
+    padding: 8px 15px;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+
+}
+
+
+nav ul li a:hover,
+
+nav ul li a.activo {
+
+    background: #6096BA;
+
+    color: #fff;
+
+}
+
+
+.bienvenida {
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    background: url("imagenes/fondo.png") no-repeat center center/cover;
+
+    color: #E0E1DD;
+
+    border-bottom: 5px solid #274C77;
+
+}
+
+
+.bienvenida h2 {
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+
+}
+
+
+.bienvenida p {
+
+    max-width: 700px;
+
+    margin: 0 auto 20px;
+
+    font-size: 1.1rem;
+
+}
+
+
+.redes {
+
+    list-style: none;
+
+    display: flex;
+
+    gap: 15px;
+
+    padding: 0;
+
+}
+
+
+.redes li a {
+
+    font-size: 30px;
+
+    color: #E0E1DD;
+
+    transition: 0.3s;
+
+}
+
+
+.redes li a:hover {
+
+    color: #E9C46A;
+
+}
+
+
+.btn {
+
+    background: #274C77;
+
+    color: #fff;
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+}
+
+
+.btn:hover {
+
+    background: #6096BA;
+
+}
+
+
+.destacados {
+
+    padding: 50px 20px;
+
+    background: #1B263B;
+
+    text-align: center;
+
+    color: #E0E1DD;
+
+}
+
+
+.destacados h2 {
+
+    margin-bottom: 30px;
+
+}
+
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+
+}
+
+
+.card {
+
+    background: #1E2A38;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 10px rgba(255,255,255,0.05);
+
+    transition: 0.3s;
+
+}
+
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+.card img {
+
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: cover;
+
+}
+
+
+.card h3 {
+
+    margin: 15px 0 5px;
+
+    color: #E9C46A;
+
+}
+
+
+.card p {
+
+    padding: 0 15px 20px;
+
+    font-size: 0.95rem;
+
+}
+
+
+main {
+
+    padding: 20px;
+
+}
+
+
+section {
+
+    margin-bottom: 50px;
+
+}
+
+
+.valores ul {
+
+    list-style: none;
+
+    padding: 0;
+
+}
+
+
+.valores ul li {
+
+    background: #1B3A4B;
+
+    margin: 10px 0;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    color: #E0E1DD;
+
+}
+
+
+form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-width: 400px;
+
+    margin: 20px auto;
+
+}
+
+
+input, textarea {
+
+    padding: 12px;
+
+    border: 2px solid #274C77;
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+
+    background: #1E2A38;
+
+    color: #E0E1DD;
+
+}
+
+
+button {
+
+    background: #274C77;
+
+    color: #fff;
+
+    border: none;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+button:hover {
+
+    background: #6096BA;
+
+}
+
+
+
+footer {
+
+    text-align: center;
+
+    background: #1B3A4B;
+
+    color: #E0E1DD;
+
+    padding: 20px;
+
+    margin-top: 50px;
+
+}
+
+/* 🔹 NAVBAR GENERAL */
+
+.navbar {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 15px 10%;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  backdrop-filter: blur(8px);
+
+  z-index: 1000;
+
+}
+
+
+/* 🔹 LOGO Y TEXTO */
+
+.logo {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+}
+
+
+.logo img {
+
+  width: 45px;
+
+  height: 45px;
+
+  border-radius: 50%;
+
+}
+
+
+.logo-texto h1 {
+
+  color: #fff;
+
+  font-size: 1.3em;
+
+  margin: 0;
+
+}
+
+
+.logo-texto span {
+
+  color: #b5b5b5;
+
+  font-size: 0.8em;
+
+}
+
+
+/* 🔹 MENÚ DE NAVEGACIÓN */
+
+.menu {
+
+  display: flex;
+
+  gap: 40px;
+
+}
+
+
+.menu a {
+
+  text-decoration: none;
+
+  color: #fff;
+
+  font-weight: 500;
+
+  transition: color 0.3s;
+
+}
+
+
+.menu a:hover {
+
+  color: #2e8b71; /* Verde Sabana */
+
+}
+
+
+/* 🔹 BOTÓN DE RESERVA */
+
+.btn-reserva {
+
+  background-color: #b8b28f;
+
+  color: #fff;
+
+  text-decoration: none;
+
+  padding: 12px 25px;
+
+  border-radius: 50px;
+
+  font-weight: bold;
+
+  transition: all 0.3s ease;
+
+}
+
+
+.btn-reserva:hover {
+
+  background-color: #a39a6d;
+
+  transform: translateY(-2px);
+
+}
+
+
+/* 🔹 RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .navbar {
+
+    flex-direction: column;
+
+    padding: 15px 5%;
+
+  }
+
+
+  .menu {
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 10px;
+
+  }
+
+
+  .btn-reserva {
+
+    margin-top: 10px;
+
+  }
+
+}
+
+
+
+/* 🔹 Imagen de fondo animada */
+
+.inicio-fondo {
+
+  background-image: url("imagenes/imgfondo.jpg");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-attachment: fixed;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 100px 20px;
+
+  position: relative;
+
+  z-index: 1;
+
+  animation: zoomInicio 10s ease-in-out infinite alternate;
+
+}
+
+
+.inicio-fondo::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  z-index: -1;
+
+}
+
+
+@keyframes zoomInicio {
+
+  0% {
+
+    background-size: 100%;
+
+  }
+
+  100% {
+
+    background-size: 110%;
+
+  }
+
+}
+
+
+/* 🔹 SECCIÓN SOBRE NOSOTROS */
+
+.sobre-section {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 80px 10%;
+
+  background-color: #1E2A38;
+
+  color: #E0E1DD;
+
+  flex-wrap: wrap;
+
+}
+
+
+.sobre-texto {
+
+  flex: 1;
+
+  padding-right: 40px;
+
+  min-width: 300px;
+
+}
+
+
+.sobre-texto h2 {
+
+  font-size: 2.5em;
+
+  margin-bottom: 10px;
+
+  color: #E9C46A;
+
+}
+
+
+.linea {
+
+  width: 60px;
+
+  height: 4px;
+
+  background-color: #6096BA;
+
+  margin-bottom: 20px;
+
+}
+
+
+.sobre-texto h3 {
+
+  margin-top: 20px;
+
+  color: #E0E1DD;
+
+}
+
+
+.sobre-texto p {
+
+  color: #E0E1DD;
+
+  line-height: 1.7;
+
+  margin-top: 10px;
+
+}
+
+
+/* 🔹 Lista de valores */
+
+.sobre-texto ul {
+
+  list-style: none;
+
+  padding: 0;
+
+  margin-top: 20px;
+
+}
+
+
+.sobre-texto li {
+
+  margin-bottom: 15px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  color: #6096BA;
+
+  position: relative;
+
+}
+
+
+.sobre-texto li:hover {
+
+  color: #E9C46A;
+
+}
+
+
+.explicacion {
+
+  display: none;
+
+  font-weight: normal;
+
+  color: #E0E1DD;
+
+  margin-top: 5px;
+
+  padding-left: 20px;
+
+}
+
+
+.explicacion.mostrar {
+
+  display: block;
+
+}
+
+
+/* 🔹 Imágenes en forma de rombo */
+
+.sobre-imagenes {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  min-width: 300px;
+
+}
+
+
+.rombo {
+
+  width: 180px;
+
+  height: 180px;
+
+  transform: rotate(45deg);
+
+  overflow: hidden;
+
+  position: relative;
+
+}
+
+
+.rombo img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transform: rotate(-45deg) scale(1.4);
+
+  transition: transform 0.4s ease;
+
+}
+
+
+.rombo img:hover {
+
+  transform: rotate(-45deg) scale(1.6);
+
+}
+
+
+/* 🔹 Diseño responsive */
+
+@media (max-width: 900px) {
+
+  .sobre-section {
+
+    flex-direction: column;
+
+    text-align: center;
+
+  }
+
+
+  .sobre-texto {
+
+    padding-right: 0;
+
+    margin-bottom: 40px;
+
+  }
+
+
+  .sobre-imagenes {
+
+    gap: 15px;
+
+  }
+
+}
+
+
+
+que mas hay sobre el carrito de compraas en ese css
+
+El CSS proporcionado incluye una sección completa de estilos dedicada al carrito de compras, enfocándose en su apariencia, estructura, la tabla de productos, y los botones de acción.
+
+Aquí están todos los estilos relacionados con el carrito de compras, divididos en su contenedor, la tabla de productos, y el resumen total:
+
+Estilos del Contenedor Principal del Carrito 🛒
+
+Esta sección define el diseño general del área del carrito, incluyendo el ancho máximo, el fondo, el sombreado y el título.
+CSS
+
+.carrito {
+    max-width: 900px;
+    margin: 50px auto;
+    background: #1B263B;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+}
+
+.carrito h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+Estilos de la Tabla de Productos (Detalle) 📦
+
+Estos estilos dan formato a la tabla que lista los ítems individuales en el carrito, incluyendo las cabeceras, las filas y la presentación de la imagen.
+CSS
+
+.carrito-table {
+    width: 100%;
+    border-collapse: collapse; /* Asegura que los bordes de la tabla se unan */
+}
+
+.carrito-table th, .carrito-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #274C77; /* Línea de separación entre filas */
+}
+
+.carrito-table th {
+    background: #1B3A4B; /* Fondo oscuro para las cabeceras */
+    color: #E9C46A; /* Texto dorado para las cabeceras */
+}
+
+.carrito-table td img {
+    width: 70px;
+    border-radius: 10px;
+}
+
+Estilos para Ítems Individuales y Botones de Eliminación 🔥
+
+Aunque la mayor parte del detalle del ítem está en la tabla, el CSS incluye una clase alternativa (.item-carrito) con un botón específico para eliminar (.item-carrito button).
+CSS
+
+.item-carrito {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0;
+    padding: 10px;
+    border-bottom: 1px solid #274C77;
+}
+
+.item-carrito img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.item-carrito button {
+    margin-left: auto;
+    background: #E76F51; /* Color rojo/naranja para el botón de eliminar */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.item-carrito button:hover {
+    background: #B94C3A;
+}
+
+Estilos del Total y Botón de Compra ✅
+
+Estos estilos se encargan de mostrar el total de la compra y el botón final para proceder con el pago.
+CSS
+
+.carrito-total {
+    text-align: right;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.btn-comprar {
+    display: block;
+    margin: 20px 0 0 auto;
+    background: #274C77; /* Color azul oscuro principal */
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.btn-comprar:hover {
+    background: #6096BA; /* Color azul claro al pasar el ratón */
+}
+
+quiero rediseñar mi carrito para que se vea mas profesional
+
+    Consulta realizada correctamente
+
+¡Me encanta la idea! Rediseñar tu carrito de compras para que luzca más profesional y moderno es clave para generar confianza y mejorar la experiencia del usuario (UX).
+
+Basado en la imagen actual, la paleta de colores oscuros y el CSS que tienes, te propongo un rediseño centrado en la claridad, el contraste y la optimización del espacio, manteniendo la estética de modo oscuro.
+
+Aquí tienes un conjunto de cambios y nuevas sugerencias CSS para lograr ese aspecto más pulido, divididos por sección:
+
+1. Rediseño del Contenedor Principal (.carrito)
+
+Haremos que la caja del carrito destaque con un borde más nítido y mejor espaciado.
+Clase	Propiedad	Valor Actual	Rediseño Profesional	Justificación
+.carrito	background	#1B263B	rgba(27, 38, 59, 0.85)	Usa un ligero fondo semitransparente para darle profundidad y un toque premium sobre el fondo del body.
+	padding	25px	40px	Aumenta el padding para que el contenido respire mejor.
+	border-radius	15px	12px	Un radio de borde un poco más sutil da una sensación más limpia y moderna.
+	box-shadow	0 5px 15px rgba(255,255,255,0.1)	0 10px 30px rgba(0, 0, 0, 0.4)	Una sombra más oscura y pronunciada debajo para elevar visualmente el contenedor (Modo Oscuro).
+.carrito h2	font-size	No aplica	1.8rem	Asegura un tamaño adecuado para el título del carrito.
+	color	#E9C46A (Hereda)	#E0E1DD	Haz el título principal blanco claro y reserva el color dorado (#E9C46A) para los enlaces o totales importantes.
+
+CSS Sugerido para Contenedor:
+
+CSS
+
+.carrito {
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(27, 38, 59, 0.85); /* Semitransparente */
+    border-radius: 12px;
+    padding: 40px; /* Más espacio interior */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Sombra más fuerte */
+}
+
+.carrito h2 {
+    text-align: center;
+    margin-bottom: 30px; /* Más separación del título a la tabla */
+    font-size: 1.8rem;
+    color: #E0E1DD; /* Texto claro */
+}
+
+2. Optimización de la Tabla (.carrito-table)
+
+El rediseño se centrará en hacer que la tabla sea más legible y estructurada, eliminando la fila de encabezado como un bloque de color completo y usando líneas más finas.
+Clase	Propiedad	Valor Actual	Rediseño Profesional	Justificación
+.carrito-table th	background	#1B3A4B	transparent	Elimina el fondo sólido para un look más minimalista y profesional.
+	color	#E9C46A	#6096BA	Usa el azul claro para los encabezados.
+.carrito-table th, .carrito-table td	padding	15px	18px 10px	Ligeramente más padding vertical para altura, pero menos horizontal si el contenido es corto.
+	border-bottom	1px solid #274C77	1px solid rgba(96, 150, 186, 0.2)	Bordes mucho más sutiles y semitransparentes para evitar distracciones.
+Nueva Clase: .carrito-table tbody tr:hover	No existe	N/A	background: #1e2a38;	Agrega un efecto hover a las filas para mejorar la UX y facilitar el seguimiento del producto.
+
+CSS Sugerido para Tabla:
+
+CSS
+
+.carrito-table th, .carrito-table td {
+    padding: 18px 10px; /* Ajuste de padding */
+    text-align: center;
+    border-bottom: 1px solid rgba(96, 150, 186, 0.2); /* Borde sutil */
+    transition: background-color 0.3s;
+}
+
+.carrito-table th {
+    background: transparent; /* Fondo transparente */
+    color: #6096BA; /* Azul claro para encabezados */
+    font-weight: 500; /* Menos negrita */
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid #274C77; /* Línea más gruesa solo en la parte inferior del encabezado */
+}
+
+/* Efecto hover profesional para las filas */
+.carrito-table tbody tr:hover {
+    background: #1e2a38; 
+}
+
+3. Total y Botón de Finalizar Compra (Call to Action) 🚀
+
+El total y el botón de "Finalizar Compra" deben ser los elementos más prominentes para guiar al usuario a la acción.
+Clase	Propiedad	Valor Actual	Rediseño Profesional	Justificación
+.carrito-total	font-size	1.3rem	1.5rem	Aumenta ligeramente el tamaño para darle peso.
+	color	#E0E1DD (Hereda)	#E9C46A	Usa el color dorado/destacado para el total; el dinero es la información más importante.
+	padding	No aplica	20px 0 10px 0	Agrega espacio vertical alrededor del total.
+.btn-comprar	border-radius	10px	6px	Un radio más pequeño da una apariencia más nítida y menos "burbujeante".
+	font-size	1.1rem	1.2rem	Botón más grande y visible.
+	padding	12px 25px	15px 30px	Más relleno para que sea más fácil de clicar.
+
+CSS Sugerido para Total y Botón:
+
+CSS
+
+.carrito-total {
+    text-align: right;
+    font-size: 1.5rem; /* Más grande */
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 20px 0 10px 0;
+    color: #E9C46A; /* Destaca el total con color dorado */
+}
+
+.btn-comprar {
+    display: block;
+    margin: 20px 0 0 auto;
+    background: #6096BA; /* Usaremos el azul claro como el color principal de acción */
+    color: #fff;
+    padding: 15px 30px; /* Más grande */
+    border-radius: 6px; /* Más cuadrado */
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background 0.3s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-comprar:hover {
+    background: #274C77; /* Intercambia el hover con el azul oscuro */
+    transform: translateY(-2px); /* Pequeño efecto 3D */
+}
+
+Al aplicar estos cambios, tu carrito pasará de ser una simple caja con una tabla a una interfaz de usuario pulida y orientada a la conversión .
+
+.carrito {
+
+    max-width: 900px;
+
+    margin: 50px auto;
+
+    background: #1B263B;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+
+}
+
+
+.carrito h2 {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+.carrito-table {
+
+    width: 100%;
+
+    border-collapse: collapse; /* Asegura que los bordes de la tabla se unan */
+
+}
+
+
+.carrito-table th, .carrito-table td {
+
+    padding: 15px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #274C77; /* Línea de separación entre filas */
+
+}
+
+
+.carrito-table th {
+
+    background: #1B3A4B; /* Fondo oscuro para las cabeceras */
+
+    color: #E9C46A; /* Texto dorado para las cabeceras */
+
+}
+
+
+.carrito-table td img {
+
+    width: 70px;
+
+    border-radius: 10px;
+
+}
+
+.item-carrito {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 10px 0;
+
+    padding: 10px;
+
+    border-bottom: 1px solid #274C77;
+
+}
+
+
+.item-carrito img {
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 10px;
+
+    object-fit: cover;
+
+}
+
+
+.item-carrito button {
+
+    margin-left: auto;
+
+    background: #E76F51; /* Color rojo/naranja para el botón de eliminar */
+
+    color: white;
+
+    border: none;
+
+    padding: 5px 10px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+}
+
+
+.item-carrito button:hover {
+
+    background: #B94C3A;
+
+}
+
+.carrito-total {
+
+    text-align: right;
+
+    font-size: 1.3rem;
+
+    font-weight: bold;
+
+    margin-top: 20px;
+
+}
+
+
+.btn-comprar {
+
+    display: block;
+
+    margin: 20px 0 0 auto;
+
+    background: #274C77; /* Color azul oscuro principal */
+
+    padding: 12px 25px;
+
+    border-radius: 10px;
+
+    font-size: 1.1rem;
+
+}
+
+
+.btn-comprar:hover {
+
+    background: #6096BA; /* Color azul claro al pasar el ratón */
+
+} añade eso que me distes a mi css
+
+¡Absolutamente! Aquí tienes tu código CSS original con las modificaciones de diseño profesional para el carrito de compras aplicadas. He reemplazado los bloques de estilos del carrito existentes con las versiones mejoradas.
+CSS
+
+/*
+ * Base y Tipografía (General Styles)
+ * Se mantiene inalterado ya que los cambios son específicos del carrito.
+ */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0D1B2A; /* Fondo oscuro */
+    color: #E0E1DD; /* Texto claro */
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Trebuchet MS", sans-serif;
+    color: #E9C46A; /* Dorado suave */
+}
+
+a {
+    text-decoration: none;
+    color: #6096BA; /* Azul claro */
+}
+
+a:hover {
+    color: #E9C46A; /* Dorado */
+}
+
+/*
+ * Encabezado y Navegación (Header & Nav)
+ * Se mantiene inalterado.
+ */
+header {
+    background: linear-gradient(90deg, #1B3A4B, #274C77);
+    color: #fff;
+    text-align: center;
+    padding: 20px 10px;
+    border-bottom: 5px solid #E9C46A;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+nav ul {
+    list-style: none;
+    margin: 15px 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+nav ul li a {
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.activo {
+    background: #6096BA;
+    color: #fff;
+}
+
+/*
+ * Sección de Bienvenida/Inicio (.bienvenida, .redes, .btn)
+ * Se mantiene inalterado.
+ */
+.bienvenida {
+    text-align: center;
+    padding: 60px 20px;
+    background: url("imagenes/fondo.png") no-repeat center center/cover;
+    color: #E0E1DD;
+    border-bottom: 5px solid #274C77;
+}
+
+.bienvenida h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.bienvenida p {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    font-size: 1.1rem;
+}
+
+.redes {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    padding: 0;
+}
+
+.redes li a {
+    font-size: 30px;
+    color: #E0E1DD;
+    transition: 0.3s;
+}
+
+.redes li a:hover {
+    color: #E9C46A; 
+}
+
+.btn {
+    background: #274C77;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #6096BA;
+}
+
+/*
+ * Sección de Destacados (.destacados, .grid, .card)
+ * Se mantiene inalterado.
+ */
+.destacados {
+    padding: 50px 20px;
+    background: #1B263B;
+    text-align: center;
+    color: #E0E1DD;
+}
+
+.destacados h2 {
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1E2A38;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+    color: #E9C46A;
+}
+
+.card p {
+    padding: 0 15px 20px;
+    font-size: 0.95rem;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+.valores ul {
+    list-style: none;
+    padding: 0;
+}
+
+.valores ul li {
+    background: #1B3A4B;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #E0E1DD;
+}
+
+/*
+ * Formulario de Contacto (Form)
+ * Se mantiene inalterado.
+ */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+input, textarea {
+    padding: 12px;
+    border: 2px solid #274C77;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #1E2A38;
+    color: #E0E1DD;
+}
+
+button {
+    background: #274C77;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #6096BA;
+}
+
+
+/* ========================================================= */
+/* 🛒 SECCIÓN DE CARRITO DE COMPRAS - REDISEÑADA PROFESIONALMENTE */
+/* ========================================================= */
+
+/* Contenedor Principal */
+.carrito {
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(27, 38, 59, 0.85); /* Semitransparente */
+    border-radius: 12px;
+    padding: 40px; /* Más espacio interior */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Sombra más fuerte */
+}
+
+.carrito h2 {
+    text-align: center;
+    margin-bottom: 30px; /* Más separación del título a la tabla */
+    font-size: 1.8rem;
+    color: #E0E1DD; /* Texto claro */
+}
+
+/* Tabla de Productos */
+.carrito-table {
+    width: 100%;
+    border-collapse: collapse; 
+}
+
+.carrito-table th, .carrito-table td {
+    padding: 18px 10px; /* Ajuste de padding */
+    text-align: center;
+    border-bottom: 1px solid rgba(96, 150, 186, 0.2); /* Borde sutil */
+    transition: background-color 0.3s;
+}
+
+.carrito-table th {
+    background: transparent; /* Fondo transparente */
+    color: #6096BA; /* Azul claro para encabezados */
+    font-weight: 500; /* Menos negrita */
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid #274C77; /* Línea más gruesa solo en la parte inferior del encabezado */
+}
+
+/* Efecto hover profesional para las filas */
+.carrito-table tbody tr:hover {
+    background: #1e2a38; 
+}
+
+.carrito-table td img {
+    width: 70px;
+    border-radius: 10px;
+}
+
+/* Ítems Individuales y Botones de Eliminación */
+.item-carrito {
+    /* Si estás usando la tabla, esta clase ya no sería necesaria, 
+       pero se mantiene su formato de botón para coherencia visual. */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0;
+    padding: 10px;
+    border-bottom: 1px solid #274C77;
+}
+
+.item-carrito img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.item-carrito button {
+    margin-left: auto;
+    background: #E76F51; /* Color rojo/naranja para el botón de eliminar */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.item-carrito button:hover {
+    background: #B94C3A;
+}
+
+
+/* Total y Botón de Finalizar Compra (Call to Action) */
+.carrito-total {
+    text-align: right;
+    font-size: 1.5rem; /* Más grande */
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 20px 0 10px 0;
+    color: #E9C46A; /* Destaca el total con color dorado */
+}
+
+.btn-comprar {
+    display: block;
+    margin: 20px 0 0 auto;
+    background: #6096BA; /* Usaremos el azul claro como el color principal de acción */
+    color: #fff;
+    padding: 15px 30px; /* Más grande */
+    border-radius: 6px; /* Más cuadrado */
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background 0.3s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-comprar:hover {
+    background: #274C77; /* Intercambia el hover con el azul oscuro */
+    transform: translateY(-2px); /* Pequeño efecto 3D */
+}
+/* ========================================================= */
+/* 🛒 FIN DE LA SECCIÓN DE CARRITO DE COMPRAS REDISEÑADA */
+/* ========================================================= */
+
+
+footer {
+    text-align: center;
+    background: #1B3A4B;
+    color: #E0E1DD;
+    padding: 20px;
+    margin-top: 50px;
+}
+/* 🔹 NAVBAR GENERAL */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 10%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+/* 🔹 LOGO Y TEXTO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.logo-texto h1 {
+    color: #fff;
+    font-size: 1.3em;
+    margin: 0;
+}
+
+.logo-texto span {
+    color: #b5b5b5;
+    font-size: 0.8em;
+}
+
+/* 🔹 MENÚ DE NAVEGACIÓN */
+.menu {
+    display: flex;
+    gap: 40px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #2e8b71; /* Verde Sabana */
+}
+
+/* 🔹 BOTÓN DE RESERVA */
+.btn-reserva {
+    background-color: #b8b28f;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-reserva:hover {
+    background-color: #a39a6d;
+    transform: translateY(-2px);
+}
+
+/* 🔹 RESPONSIVE */
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    .btn-reserva {
+        margin-top: 10px;
+    }
+}
+
+
+/* 🔹 Imagen de fondo animada */
+.inicio-fondo {
+    background-image: url("imagenes/imgfondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    z-index: 1;
+    animation: zoomInicio 10s ease-in-out infinite alternate;
+}
+
+.inicio-fondo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+}
+
+@keyframes zoomInicio {
+    0% {
+        background-size: 100%;
+    }
+    100% {
+        background-size: 110%;
+    }
+}
+
+/* 🔹 SECCIÓN SOBRE NOSOTROS */
+.sobre-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    background-color: #1E2A38;
+    color: #E0E1DD;
+    flex-wrap: wrap;
+}
+
+.sobre-texto {
+    flex: 1;
+    padding-right: 40px;
+    min-width: 300px;
+}
+
+.sobre-texto h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #E9C46A;
+}
+
+.linea {
+    width: 60px;
+    height: 4px;
+    background-color: #6096BA;
+    margin-bottom: 20px;
+}
+
+.sobre-texto h3 {
+    margin-top: 20px;
+    color: #E0E1DD;
+}
+
+.sobre-texto p {
+    color: #E0E1DD;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+/* 🔹 Lista de valores */
+.sobre-texto ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.sobre-texto li {
+    margin-bottom: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #6096BA;
+    position: relative;
+}
+
+.sobre-texto li:hover {
+    color: #E9C46A;
+}
+
+.explicacion {
+    display: none;
+    font-weight: normal;
+    color: #E0E1DD;
+    margin-top: 5px;
+    padding-left: 20px;
+}
+
+.explicacion.mostrar {
+    display: block;
+}
+
+/* 🔹 Imágenes en forma de rombo */
+.sobre-imagenes {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    min-width: 300px;
+}
+
+.rombo {
+    width: 180px;
+    height: 180px;
+    transform: rotate(45deg);
+    overflow: hidden;
+    position: relative;
+}
+
+.rombo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-45deg) scale(1.4);
+    transition: transform 0.4s ease;
+}
+
+.rombo img:hover {
+    transform: rotate(-45deg) scale(1.6);
+}
+
+/* 🔹 Diseño responsive */
+@media (max-width: 900px) {
+    .sobre-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sobre-texto {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+
+    .sobre-imagenes {
+        gap: 15px;
+    }
+}
+
+<!-- 🔹 SECCIÓN EXPERIENCIAS -->
+
+<section id="experiencias">
+
+  <h2>🌴 Experiencias 🌴</h2>
+
+  <h3>Escoge tu experiencia</h3>
+
+
+  <div class="grid">
+
+   
+
+    <!-- 🔸 EXPERIENCIA 1 -->
+
+    <div class="card">
+
+      <img src="gastronomia.jpg" alt="Gastronomía" width="120">
+
+      <h3>Sabores de Sucre</h3>
+
+      <p><b>Precio:</b> $50.000 COP</p>
+
+      <p>
+
+        Vive un recorrido por el mercado central de Sincelejo donde descubrirás
+
+        los secretos de la gastronomía sabanera: arepas de huevo, butifarra,
+
+        mote de queso y jugos naturales. El tour incluye degustaciones y
+
+        charlas con cocineros tradicionales.
+
+      </p>
+
+      <ul>
+
+        <li>✅ Degustaciones de 5 platos típicos</li>
+
+        <li>✅ Bebida refrescante incluida</li>
+
+        <li>❌ Transporte hasta el mercado</li>
+
+        <li>❌ Hospedaje</li>
+
+      </ul>
+
+      <!-- 🔹 BOTONES -->
+
+      <button onclick="agregarAlCarrito('Sabores de Sucre', 50000, 'gastronomia.jpg')">
+
+        🛒 Agregar al Carrito
+
+      </button>
+
+      <button class="like" onclick="toggleLike(this)">❤️ Me gusta</button>
+
+    </div>
+
+
+    <!-- 🔸 EXPERIENCIA 2 -->
+
+    <div class="card">
+
+      <img src="tradicion.jpg" alt="Gaita" width="120">
+
+      <h3>Gaita y Tradición</h3>
+
+      <p><b>Precio:</b> $40.000 COP</p>
+
+      <p>
+
+        Sumérgete en la cultura sabanera participando en un taller de gaita
+
+        impartido por músicos locales. Conoce la historia de este instrumento
+
+        emblemático de la región y finaliza con una presentación en vivo.
+
+        Una experiencia auténtica para los amantes de la música.
+
+      </p>
+
+      <ul>
+
+        <li>✅ Taller práctico de gaita</li>
+
+        <li>✅ Concierto en vivo</li>
+
+        <li>✅ Refrigerio típico</li>
+
+        <li>❌ Transporte intermunicipal</li>
+
+      </ul>
+
+      <button onclick="agregarAlCarrito('Gaita y Tradición', 40000, 'tradicion.jpg')">
+
+        🛒 Agregar al Carrito
+
+      </button>
+
+      <button class="like" onclick="toggleLike(this)">❤️ Me gusta</button>
+
+    </div>
+
+
+    <!-- 🔸 EXPERIENCIA 3 -->
+
+    <div class="card">
+
+      <img src="playa.jpg" alt="Coveñas" width="120">
+
+      <h3>Sol y Mar en Coveñas</h3>
+
+      <p><b>Precio:</b> $120.000 COP</p>
+
+      <p>
+
+        Disfruta de un tour de playa en Coveñas y Tolú saliendo desde Sincelejo.
+
+        Incluye hospedaje en cabañas frente al mar, recorrido en lancha por las
+
+        islas de San Bernardo y tiempo libre en la playa. La combinación perfecta
+
+        de sol, arena y cultura sabanera.
+
+      </p>
+
+      <ul>
+
+        <li>✅ Transporte Sincelejo – Coveñas ida y regreso</li>
+
+        <li>✅ Hospedaje en cabañas típicas</li>
+
+        <li>✅ Paseo en lancha por las islas</li>
+
+        <li>❌ Alimentación no incluida</li>
+
+      </ul>
+
+      <button onclick="agregarAlCarrito('Sol y Mar en Coveñas', 120000, 'playa.jpg')">
+
+        🛒 Agregar al Carrito
+
+      </button>
+
+      <button class="like" onclick="toggleLike(this)">❤️ Me gusta</button>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- 🔹 SCRIPTS -->
+
+<script src="carrito.js"></script>
+
+<script>
+
+  // ❤️ Botón de favoritos
+
+  function toggleLike(btn) {
+
+    btn.classList.toggle("liked");
+
+    if (btn.classList.contains("liked")) {
+
+      btn.textContent = "💖 En favoritos";
+
+    } else {
+
+      btn.textContent = "❤️ Me gusta";
+
+    }
+
+  }
+
+</script>
